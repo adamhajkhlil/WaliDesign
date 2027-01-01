@@ -98,7 +98,7 @@ jobs:
         run: cd android && chmod +x gradlew && ./gradlew assembleRelease
       - run: cp android/app/build/outputs/apk/release/app-release.apk WaliDesign.apk
       - name: Create updater manifest
-        run: printf '{"versionCode":%s,"versionName":"1.0.%s","apkUrl":"https://github.com/adamhajkhlil/WaliDesign/releases/download/latest/WaliDesign.apk"}\\n' "$GITHUB_RUN_NUMBER" "$GITHUB_RUN_NUMBER" > update.json
+        run: printf '{"versionCode":%s,"versionName":"1.0.%s","apkUrl":"https://github.com/adamhajkhlil/WaliDesign/releases/download/latest/WaliDesign.apk"}\n' "$GITHUB_RUN_NUMBER" "$GITHUB_RUN_NUMBER" > update.json
       - uses: actions/upload-artifact@v4
         with:
           name: WaliDesign-Android-APK
@@ -113,7 +113,9 @@ jobs:
         with:
           tag_name: latest
           name: WaliDesign latest
-          files: |\n            WaliDesign.apk\n            update.json
+          files: |
+            WaliDesign.apk
+            update.json
           overwrite_files: true
           make_latest: true
         env:
