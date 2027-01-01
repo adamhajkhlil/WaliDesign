@@ -45,3 +45,16 @@ html,body,#root{background:#050505;color:#eee7d7}
 .admin-toolbar{padding-right:0!important}
 .admin-toolbar>.primary-action{position:static!important}
 @media(max-width:720px){.admin-bottom-tabs{gap:5px;padding-left:9px;padding-right:9px}.admin-bottom-tabs button{padding:10px 3px!important;gap:4px!important}.contact-inline-config{gap:9px}.contact-inline-fields{grid-template-columns:1fr}.contact-inline-fields b{grid-column:auto}.contact-inline-fields .primary-action{justify-self:start}.admin-panel{padding:17px}.admin-content{padding-bottom:105px}}
+
+
+/* Full-size circular brand marks: the disc is the logo, not a logo inside a gold ring. */
+.contact-round{position:relative!important;width:56px!important;height:56px!important;min-width:56px!important;border:0!important;background:transparent!important;border-radius:50%!important;box-shadow:none!important;overflow:visible!important;padding:0!important}
+.contact-round svg{display:block;width:100%!important;height:100%!important;border-radius:50%!important}
+.contact-round:hover{background:transparent!important;color:inherit!important;transform:translateY(-4px) scale(1.05)!important}
+.hero-contact-area .contact-round{width:56px!important;height:56px!important}
+.contact-verify-tag{position:absolute;right:-9px;top:-5px;z-index:2;display:inline-flex;align-items:center;gap:3px;padding:3px 6px;border-radius:999px;background:#1877f2;color:#fff;border:2px solid #050505;font:700 8px/1 Arial,sans-serif;letter-spacing:.1px;white-space:nowrap;box-shadow:0 2px 8px #0008}
+.contact-verify-tag span{display:grid;place-items:center;width:10px;height:10px;border-radius:50%;background:#fff;color:#1877f2;font-size:8px}
+.contact-admin-icon{position:relative!important;width:48px!important;height:48px!important;flex:0 0 48px!important;display:grid!important;place-items:center!important;border:0!important;border-radius:50%!important;background:transparent!important;overflow:visible!important}
+.contact-admin-icon svg{width:48px!important;height:48px!important;display:block}
+.contact-inline-fields .contact-verify-tag{position:static;vertical-align:middle;margin-left:6px;border-color:#0d0c09}
+@media(max-width:720px){.hero-contact-area .contact-round{width:51px!important;height:51px!important;min-width:51px!important}.contact-round{width:51px!important;height:51px!important;min-width:51px!important}.contact-admin-icon,.contact-admin-icon svg{width:44px!important;height:44px!important;flex-basis:44px!important}}
