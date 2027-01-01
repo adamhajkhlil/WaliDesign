@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { supabase, BUCKET, publicUrl } from './supabase'
+import { Capacitor } from '@capacitor/core'
 import { ArrowDown, ArrowUpRight, Camera, Film, Globe2, ImagePlus, Instagram, Mail, Menu, Phone, Plus, Search, Settings2, Trash2, Upload, X } from 'lucide-react'
 
 const langs = { fr:{flag:'🇫🇷',nav:'Projets',about:'À propos',contact:'Contact',intro:'L’art prend forme',sub:'Création, matière et imagination.',cta:'Découvrir les projets',all:'Tous les projets',search:'Rechercher une œuvre, un projet, un tag…',empty:'Les projets arrivent bientôt.',aboutTitle:'L’artiste',contactTitle:'Entrons en contact',admin:'Administration'}, en:{flag:'🇬🇧',nav:'Projects',about:'About',contact:'Contact',intro:'Art takes shape',sub:'Creation, material and imagination.',cta:'Explore projects',all:'All projects',search:'Search artwork, project, tag…',empty:'Projects are coming soon.',aboutTitle:'The artist',contactTitle:'Let’s connect',admin:'Dashboard'}, ar:{flag:'🇹🇳',nav:'الأعمال',about:'نبذة',contact:'اتصل',intro:'الفن يأخذ شكلاً',sub:'إبداع ومادة وخيال.',cta:'اكتشف الأعمال',all:'كل الأعمال',search:'ابحث عن عمل أو مشروع أو وسم…',empty:'الأعمال قريباً.',aboutTitle:'الفنان',contactTitle:'لنتواصل',admin:'الإدارة'} }
@@ -7,7 +8,7 @@ const tr = (obj,lang) => obj?.[lang] || obj?.fr || obj?.en || ''
 const slugify = s => (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
 function App(){
  const [lang,setLang]=useState('fr'),[settings,setSettings]=useState(null),[projects,setProjects]=useState([]),[media,setMedia]=useState([]),[categories,setCategories]=useState([]),[contacts,setContacts]=useState([]),[query,setQuery]=useState(''),[active,setActive]=useState(null),[lightbox,setLightbox]=useState(null),[loading,setLoading]=useState(true)
- const admin=location.pathname.startsWith('/admin'), t=langs[lang]
+ const admin=location.pathname.startsWith('/admin') || new URLSearchParams(location.search).has('admin') || Capacitor.isNativePlatform(), t=langs[lang]
  const load=async()=>{setLoading(true);const [s,p,m,c,l]=await Promise.all([supabase.from('site_settings').select('*').eq('id',true).maybeSingle(),supabase.from('projects').select('*').eq('published',true).order('sort_order').order('created_at',{ascending:false}),supabase.from('media').select('*').order('sort_order'),supabase.from('categories').select('*').order('sort_order'),supabase.from('contact_links').select('*').eq('enabled',true).order('sort_order')]);setSettings(s.data);setProjects(p.data||[]);setMedia(m.data||[]);setCategories(c.data||[]);setContacts(l.data||[]);setLoading(false)}
  useEffect(()=>{load()},[])
  const filtered=useMemo(()=>projects.filter(p=>(p.title+' '+tr(p.description,lang)+' '+(p.tags||[]).join(' ')).toLowerCase().includes(query.toLowerCase())),[projects,query,lang])
@@ -27,7 +28,7 @@ function App(){
   {lightbox&&<div className="lightbox" onClick={()=>setLightbox(null)}><button className="close"><X/></button>{lightbox.media_type==='video'?<video controls autoPlay src={publicUrl(lightbox.storage_path)}/>:<img src={publicUrl(lightbox.storage_path)}/>}</div>}
   <section id="about" className="about section"><p className="eyebrow">{t.aboutTitle}</p><h2>{settings?.artist_name||'WaliDesign'}</h2><p>{tr(settings?.bio,lang)||t.sub}</p></section>
   <section id="contact" className="contact section"><p className="eyebrow">{t.contactTitle}</p><h2>Let’s create<br/>something meaningful.</h2><div className="contact-links">{contacts.map(c=><a href={c.url} key={c.id} target="_blank" rel="noreferrer">{c.platform} <ArrowUpRight size={15}/></a>)}</div></section>
-  <footer><span>© 2027 WaliDesign</span><a href="/admin">Admin ↗</a><span>Made with intention.</span></footer>
+  <footer><span>© 2027 WaliDesign</span><a href="/?admin=1">Admin ↗</a><span>Made with intention.</span></footer>
  </main>
 }
 function Admin({projects,media,categories,settings,contacts,load,upload,saveProject,record}){
