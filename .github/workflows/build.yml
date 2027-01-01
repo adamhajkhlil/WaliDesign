@@ -91,7 +91,7 @@ jobs:
                       storeFile file("{runner_temp}/walidesign-release.jks")
                       storePassword System.getenv("WALIDESIGN_STORE_PASSWORD")
                       keyAlias System.getenv("WALIDESIGN_KEY_ALIAS")
-                      keyPassword System.getenv("WALIDESIGN_KEY_PASSWORD")
+                      keyPassword System.getenv("WALIDESIGN_STORE_PASSWORD")
                   }}
               }}
               buildTypes {{ release {{ signingConfig signingConfigs.release }} }}
