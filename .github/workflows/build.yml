@@ -99,7 +99,11 @@ jobs:
           """)
           PY
       - name: Build signed release APK
-        run: cd android && chmod +x gradlew && ./gradlew assembleRelease
+        env:
+          WALIDESIGN_STORE_PASSWORD: ${{ secrets.WALIDESIGN_STORE_PASSWORD }}
+          WALIDESIGN_KEY_ALIAS: ${{ secrets.WALIDESIGN_KEY_ALIAS }}
+          WALIDESIGN_KEY_PASSWORD: ${{ secrets.WALIDESIGN_KEY_PASSWORD }}
+        run: cd android && chmod +x gradlew && ./gradlew --no-daemon assembleRelease
       - run: cp android/app/build/outputs/apk/release/app-release.apk WaliDesign.apk
       - name: Create updater manifest
         run: printf '{"versionCode":%s,"versionName":"1.0.%s","apkUrl":"https://github.com/adamhajkhlil/WaliDesign/releases/download/latest/WaliDesign.apk"}\n' "$GITHUB_RUN_NUMBER" "$GITHUB_RUN_NUMBER" > update.json
