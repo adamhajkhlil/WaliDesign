@@ -82,7 +82,7 @@ function App(){
   return()=>observer.disconnect()
  },[admin,projects,contacts,lang,query,category,media])
  const filtered=useMemo(()=>projects.filter(p=>{
-  const norm=s=>(s||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase()
+  const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
   const text=norm([p.title,tr(p.description,lang),(p.tags||[]).join(' '),...media.filter(m=>m.project_id===p.id).flatMap(m=>[m.title,tr(m.description,lang),(m.tags||[]).join(' ')])].join(' '))
   return text.includes(norm(query))&&(!category||p.category_id===category)
  }),[projects,media,query,category,lang])
@@ -144,7 +144,7 @@ function Admin({projects,media,categories,settings,contacts,load}){
    const path=projectId+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,10)+'-'+(slug(file.name)||'media')
    const up=await supabase.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type,cacheControl:'3600'})
    if(up.error)throw Error('Stockage : '+up.error.message)
-   const inserted=await supabase.from('media').insert({project_id:projectId,media_type:file.type.startsWith('video/')?'video':'photo',storage_path:path,title:file.name.replace(/\\.[^.]+$/,''),description:{fr:'',en:'',ar:''},tags:[],sort_order:media.length+i}).select().single()
+   const inserted=await supabase.from('media').insert({project_id:projectId,media_type:file.type.startsWith('video/')?'video':'photo',storage_path:path,title:file.name.replace(/\.[^.]+$/,''),description:{fr:'',en:'',ar:''},tags:[],sort_order:media.length+i}).select().single()
    if(inserted.error){await supabase.storage.from(BUCKET).remove([path]);throw Error('Enregistrement du média : '+inserted.error.message)}
    setProgress(Math.round((i+1)/Math.max(pendingFiles.length,1)*100))
   }
