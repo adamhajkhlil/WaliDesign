@@ -60,9 +60,9 @@ html,body,#root{background:#050505;color:#eee7d7}
 @media(max-width:720px){.hero-contact-area .contact-round{width:51px!important;height:51px!important;min-width:51px!important}.contact-round{width:51px!important;height:51px!important;min-width:51px!important}.contact-admin-icon,.contact-admin-icon svg{width:44px!important;height:44px!important;flex-basis:44px!important}}
 
 /* Reliable mobile file picker: opened explicitly by the upload button. */
-.upload-zone .real-file-input{display:none!important}
-.upload-zone .primary-action{position:relative;z-index:1;margin-top:4px;cursor:pointer}
-.upload-zone:has(.real-file-input:disabled) .primary-action{opacity:.45;cursor:not-allowed}
+.upload-zone .real-file-input{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;opacity:0!important;display:block!important}
+.upload-zone .upload-picker-label{position:relative;z-index:1;margin-top:4px;cursor:pointer}
+.upload-zone .upload-picker-label.disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
 
 .update-gate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:22px;background:rgba(3,3,3,.97);backdrop-filter:blur(18px)}
 .update-gate-card{width:min(440px,100%);padding:34px 26px;text-align:center;border:1px solid #9b783b;border-radius:24px;background:linear-gradient(145deg,#17130b,#080705);box-shadow:0 24px 90px #000}
@@ -76,3 +76,24 @@ html,body,#root{background:#050505;color:#eee7d7}
 @keyframes wd-intro-mark{0%{opacity:0;transform:scale(.65) rotate(-9deg);filter:blur(12px)}65%{opacity:1;transform:scale(1.06) rotate(1deg);filter:blur(0)}100%{transform:scale(1);opacity:1}}
 @keyframes wd-intro-rule{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
 @keyframes wd-intro-copy{from{opacity:0;letter-spacing:9px;transform:translateY(10px)}to{opacity:1;letter-spacing:4px;transform:translateY(0)}}
+
+
+/* WaliDesign gallery: preview stays 1+4, uploads and the complete gallery remain unlimited. */
+.see-all-media{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:10px 0 0;padding:12px 14px;border:1px solid #8c6c35;border-radius:12px;background:#b18a3a12;color:#e2c17e;font-size:11px;letter-spacing:.04em;cursor:pointer;transition:background .2s,border-color .2s}
+.see-all-media:hover{background:#b18a3a28;border-color:#d7b66f}
+.project-overlay{z-index:60;padding:2.5vw;display:flex;align-items:center;justify-content:center;background:#030302ed;backdrop-filter:blur(16px)}
+.project-detail{width:min(1500px,96vw);max-width:1500px;max-height:94vh;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:clamp(20px,3vw,42px);border:1px solid #765a2a;border-radius:24px;background:linear-gradient(145deg,#15120b,#080806);box-shadow:0 25px 100px #000c}
+.project-detail .close-button{position:sticky;float:right;top:0;right:auto;margin:0 0 10px 12px;z-index:25;border-radius:50%;background:#211b10;border-color:#9a773d;color:#e7c780}
+.detail-gallery{grid-template-columns:repeat(auto-fill,minmax(min(230px,42vw),1fr));gap:14px;margin-top:28px}
+.detail-gallery button{border:1px solid #57421f;border-radius:12px}
+.lightbox{z-index:90;background:#020202f5;backdrop-filter:blur(18px)}
+.lightbox .close-button{position:fixed;top:18px;right:18px;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;background:#211b10;border-color:#9a773d;color:#e7c780}
+.lightbox img,.lightbox video{max-width:96vw;max-height:92vh}
+/* Temporary transparent-style W. watermark until the official transparent PNG is supplied. */
+.portfolio-image::after,.portfolio-thumbnails>div::after,.detail-gallery button::after,.media-admin-preview::after,.lightbox::after{content:'W.';position:absolute;right:10px;bottom:9px;z-index:4;color:#e6c77e;opacity:.72;font:italic 24px/1 Georgia,serif;letter-spacing:-.08em;text-shadow:0 1px 8px #000,0 0 14px #000;pointer-events:none}
+.portfolio-thumbnails>div,.portfolio-image,.detail-gallery button,.media-admin-preview,.lightbox{position:relative}
+.portfolio-thumbnails>div::after{right:5px;bottom:4px;font-size:14px}
+.detail-gallery button::after,.media-admin-preview::after{right:8px;bottom:7px;font-size:20px}
+.lightbox::after{position:fixed;right:24px;bottom:22px;font-size:34px;opacity:.6}
+.upload-zone .upload-picker-label{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 20px;border-radius:12px}
+@media(max-width:680px){.project-overlay{padding:2vw}.project-detail{width:96vw;max-height:96vh;padding:20px 15px;border-radius:18px}.detail-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.detail-gallery button{aspect-ratio:1}.project-detail .close-button{top:0}.see-all-media{font-size:10px}}
