@@ -58,3 +58,8 @@ html,body,#root{background:#050505;color:#eee7d7}
 .contact-admin-icon svg{width:48px!important;height:48px!important;display:block}
 .contact-inline-fields .contact-verify-tag{position:static;vertical-align:middle;margin-left:6px;border-color:#0d0c09}
 @media(max-width:720px){.hero-contact-area .contact-round{width:51px!important;height:51px!important;min-width:51px!important}.contact-round{width:51px!important;height:51px!important;min-width:51px!important}.contact-admin-icon,.contact-admin-icon svg{width:44px!important;height:44px!important;flex-basis:44px!important}}
+
+/* Reliable mobile file picker: opened explicitly by the upload button. */
+.upload-zone .real-file-input{display:none!important}
+.upload-zone .primary-action{position:relative;z-index:1;margin-top:4px;cursor:pointer}
+.upload-zone:has(.real-file-input:disabled) .primary-action{opacity:.45;cursor:not-allowed}
