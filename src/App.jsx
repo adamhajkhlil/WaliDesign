@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState, useRef } from 'react'
 import { supabase, BUCKET, publicUrl } from './supabase'
 import { Capacitor, registerPlugin } from '@capacitor/core'
-const NativeUpdater = registerPlugin('NativeUpdater')
 import { ArrowDown, ArrowUpRight, Camera, Check, ChevronLeft, ExternalLink, Film, Globe2, ImagePlus, Instagram, Mail, Menu, MessageCircle, Pencil, Phone, Plus, Search, Settings2, Trash2, Upload, X } from 'lucide-react'
+const NativeUpdater = registerPlugin('NativeUpdater')
 
 const languages = {
  fr:{flag:'🇫🇷',projects:'Projets',about:'À propos',contact:'Contact',intro:'Le cœur d’un artiste',sub:'Création, matière et imagination.',explore:'Découvrir les projets',all:'Projets sélectionnés',search:'Rechercher un projet, une œuvre ou un tag…',empty:'Les projets seront bientôt présentés ici.',artist:'L’artiste',connect:'Parlons de votre projet',admin:'Administration',save:'Enregistrer',cancel:'Annuler',create:'Créer un projet',edit:'Modifier',delete:'Supprimer',media:'Médias',category:'Catégorie',date:'Date',tags:'Tags',description:'Description',upload:'Ajouter des photos ou vidéos',none:'Aucun média pour le moment'},
