@@ -10,6 +10,7 @@ const languages = {
 }
 const tr=(v,l='fr')=>v&&typeof v==='object'?(v[l]||v.fr||v.en||''):v||''
 const slug=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
+const adminNav={fr:['Projets','Contacts','Profil & accueil','Catégories','Médiathèque','Apparence'],en:['Projects','Contacts','Profile & homepage','Categories','Media library','Appearance'],ar:['المشاريع','جهات الاتصال','الملف والصفحة الرئيسية','التصنيفات','مكتبة الوسائط','المظهر']}
 const blankProject={title:'',description:'',category_id:'',project_date:'',tags:''}
 const blankContact={platform:'',label:'',url:'',enabled:true}
 const contactIcon=p=>{const s=(p||'').toLowerCase();if(s.includes('whatsapp'))return <MessageCircle size={17}/>;if(s.includes('phone')||s.includes('téléphone')||s.includes('telephone'))return <Phone size={17}/>;if(s.includes('mail')||s.includes('gmail'))return <Mail size={17}/>;if(s.includes('instagram'))return <Instagram size={17}/>;return <ArrowUpRight size={17}/>}
@@ -145,7 +146,7 @@ function Admin({projects,media,categories,settings,contacts,load}){
  const deleteContact=async c=>{if(!confirm('Supprimer ce lien de contact ?'))return;await run(async()=>{const r=await supabase.from('contact_links').delete().eq('id',c.id);if(r.error)throw r.error;await load()})}
  const addCategory=()=>run(async()=>{if(!categoryName.trim())return;const r=await supabase.from('categories').insert({name:{fr:categoryName,en:categoryName,ar:''},slug:slug(categoryName),sort_order:categories.length});if(r.error)throw r.error;setCategoryName('');await load()})
  const deleteCategory=async c=>{if(!confirm('Supprimer cette catégorie ?'))return;await run(async()=>{const r=await supabase.from('categories').delete().eq('id',c.id);if(r.error)throw r.error;await load()})}
- const tabs=[['projects','▦','Projets'],['contacts','↗','Contacts'],['profile','◉','Profil & accueil'],['categories','◇','Catégories'],['library','▧','Médiathèque'],['appearance','✧','Apparence']]
+ const labels=adminNav[language];const tabs=[['projects','▦',labels[0]],['contacts','↗',labels[1]],['profile','◉',labels[2]],['categories','◇',labels[3]],['library','▧',labels[4]],['appearance','✧',labels[5]]]
  const visibleMedia=selected?media.filter(m=>m.project_id===selected.id):media
  return <div className="admin-app">
   <aside className="admin-sidebar"><a className="admin-brand" href="?admin=1"><span>W</span><b>WaliDesign</b></a><p className="sidebar-caption">ESPACE DE CRÉATION</p>{tabs.map(([id,icon,label])=><button key={id} className={tab===id?'active':''} onClick={()=>{setTab(id);setSelected(null);setMessage('')}}><span>{icon}</span>{label}</button>)}<div className="sidebar-bottom"><button onClick={()=>location.href=location.pathname}>↗ Voir le site</button><span>WALIDESIGN · 2027</span></div></aside>
