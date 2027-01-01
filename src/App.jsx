@@ -6,6 +6,15 @@ import { ArrowDown, ArrowUpRight, Camera, Film, Globe2, ImagePlus, Instagram, Ma
 const langs = { fr:{flag:'🇫🇷',nav:'Projets',about:'À propos',contact:'Contact',intro:'L’art prend forme',sub:'Création, matière et imagination.',cta:'Découvrir les projets',all:'Tous les projets',search:'Rechercher une œuvre, un projet, un tag…',empty:'Les projets arrivent bientôt.',aboutTitle:'L’artiste',contactTitle:'Entrons en contact',admin:'Administration'}, en:{flag:'🇬🇧',nav:'Projects',about:'About',contact:'Contact',intro:'Art takes shape',sub:'Creation, material and imagination.',cta:'Explore projects',all:'All projects',search:'Search artwork, project, tag…',empty:'Projects are coming soon.',aboutTitle:'The artist',contactTitle:'Let’s connect',admin:'Dashboard'}, ar:{flag:'🇹🇳',nav:'الأعمال',about:'نبذة',contact:'اتصل',intro:'الفن يأخذ شكلاً',sub:'إبداع ومادة وخيال.',cta:'اكتشف الأعمال',all:'كل الأعمال',search:'ابحث عن عمل أو مشروع أو وسم…',empty:'الأعمال قريباً.',aboutTitle:'الفنان',contactTitle:'لنتواصل',admin:'الإدارة'} }
 const tr = (obj,lang) => obj?.[lang] || obj?.fr || obj?.en || ''
 const slugify = s => (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
+function IntroSplash(){
+ const [visible,setVisible]=useState(true),[logoFailed,setLogoFailed]=useState(false)
+ useEffect(()=>{const timer=setTimeout(()=>setVisible(false),2600);return()=>clearTimeout(timer)},[])
+ if(!visible)return null
+ return <div className="intro-splash" aria-label="WaliDesign">
+  {!logoFailed?<img src="/walidesign-logo.webp" alt="WaliDesign" onError={()=>setLogoFailed(true)}/>:<div className="intro-wordmark">WaliDesign<span>.</span></div>}
+  <div className="intro-line"/><p>LE CŒUR D’UN ARTISTE</p>
+ </div>
+}
 function App(){
  const [lang,setLang]=useState('fr'),[settings,setSettings]=useState(null),[projects,setProjects]=useState([]),[media,setMedia]=useState([]),[categories,setCategories]=useState([]),[contacts,setContacts]=useState([]),[query,setQuery]=useState(''),[active,setActive]=useState(null),[lightbox,setLightbox]=useState(null),[loading,setLoading]=useState(true)
  const admin=location.pathname.startsWith('/admin') || new URLSearchParams(location.search).has('admin') || Capacitor.isNativePlatform(), t=langs[lang]
@@ -16,8 +25,8 @@ function App(){
  const projectMedia=id=>media.filter(m=>m.project_id===id)
  const upload=async(file,projectId)=>{const path=(projectId||'general')+'/'+Date.now()+'-'+slugify(file.name);const {error}=await supabase.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type});if(error)throw error;const row={project_id:projectId||null,media_type:file.type.startsWith('video/')?'video':'photo',storage_path:path,title:file.name,description:{fr:'',en:'',ar:''},tags:[]};const {error:e}=await supabase.from('media').insert(row);if(e)throw e;await load()}
  const saveProject=async(form,id)=>{const title=form.title.trim();if(!title)throw Error('Project title required');const row={title,slug:slugify(title)+'-'+Date.now().toString().slice(-5),description:{fr:form.description||'',en:form.description||'',ar:''},category_id:form.category_id||null,project_date:form.project_date||null,tags:form.tags.split(',').map(x=>x.trim()).filter(Boolean),published:true};const {error}=id?await supabase.from('projects').update({...row,slug:undefined}).eq('id',id):await supabase.from('projects').insert(row);if(error)throw error;await load()}
- if(admin)return <Admin {...{projects,media,categories,settings,contacts,load,upload,saveProject,record}}/>
- return <main dir={lang==='ar'?'rtl':'ltr'}>
+ if(admin)return <><IntroSplash/><Admin {...{projects,media,categories,settings,contacts,load,upload,saveProject,record}}/></>
+ return <main dir={lang==='ar'?'rtl':'ltr'}><IntroSplash/>
   <header className="topbar"><a className="brand" href="/"><span className="brand-mark">W</span><span>WaliDesign</span></a><nav><a href="#projects">{t.nav}</a><a href="#about">{t.about}</a><a href="#contact">{t.contact}</a></nav><div className="lang">{Object.entries(langs).map(([k,v])=><button className={lang===k?'chosen':''} onClick={()=>setLang(k)} key={k}>{v.flag}</button>)}</div></header>
   <section className="hero"><div className="hero-glow"/><p className="eyebrow">ART • DESIGN • CRAFT</p><h1>{settings?.artist_name||'WaliDesign'}<i>.</i></h1><p className="hero-title">{tr(settings?.hero_title,lang)||t.intro}</p><p className="muted">{tr(settings?.bio,lang)||t.sub}</p><a className="gold-button" href="#projects">{t.cta}<ArrowDown size={16}/></a><div className="hero-foot"><span>PORTFOLIO — 2027</span><span>SCROLL TO EXPLORE ↓</span></div></section>
   <section id="projects" className="section"><div className="section-head"><div><p className="eyebrow">SELECTED WORK</p><h2>{t.all}</h2></div><label className="search"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={t.search}/></label></div>
