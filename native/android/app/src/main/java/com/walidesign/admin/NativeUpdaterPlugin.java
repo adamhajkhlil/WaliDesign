@@ -27,7 +27,7 @@ import java.net.URL;
 
 @CapacitorPlugin(name = "NativeUpdater")
 public class NativeUpdaterPlugin extends Plugin {
-    private static final String MANIFEST_URL = "https://adamhajkhlil.github.io/WaliDesign/update.json";
+    private static final String MANIFEST_URL = "https://github.com/adamhajkhlil/WaliDesign/releases/download/latest/update.json";
     private static final String PREFS = "walidesign_updater";
     private static final String DOWNLOAD_ID = "download_id";
     private BroadcastReceiver receiver;
