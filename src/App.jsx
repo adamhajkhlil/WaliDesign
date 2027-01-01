@@ -75,6 +75,7 @@ function App(){
    <p className="hero-title reveal">{tr(settings.hero_title,lang)||t.intro}</p>
    <p className="hero-bio reveal">{tr(settings.bio,lang)||t.sub}</p>
    <a className="outline-button reveal" href="#projects">{t.explore}<ArrowDown size={16}/></a>
+   <div className="hero-quick-contacts reveal">{contacts.filter(c=>c.enabled).map(c=><a key={c.id} href={c.url} target="_blank" rel="noreferrer" aria-label={c.platform}>{contactIcon(c.platform)}<span>{c.label||c.platform}</span></a>)}</div>
    <div className="hero-bottom"><span>PORTFOLIO · 2027</span><span>SCROLL TO DISCOVER ↓</span></div>
   </section>
   <section id="contact" className="contact-section section reveal">
