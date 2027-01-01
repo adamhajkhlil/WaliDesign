@@ -66,11 +66,13 @@ jobs:
           WALIDESIGN_KEY_ALIAS: ${{ secrets.WALIDESIGN_KEY_ALIAS }}
           WALIDESIGN_KEY_PASSWORD: ${{ secrets.WALIDESIGN_KEY_PASSWORD }}
           WALIDESIGN_VERSION_CODE: ${{ github.run_number }}
+          RUNNER_TEMP: ${{ runner.temp }}
         run: |
           mkdir -p android/app/src/main/java/com/walidesign/admin
           cp native/android/app/src/main/java/com/walidesign/admin/*.java android/app/src/main/java/com/walidesign/admin/
           python3 - <<'PY'
           from pathlib import Path
+          import os
           p=Path("android/app/src/main/AndroidManifest.xml")
           s=p.read_text()
           permission='    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n'
@@ -79,19 +81,21 @@ jobs:
               s=s[:pos]+"\n"+permission+s[pos:]
           p.write_text(s)
           p=Path("android/app/build.gradle")
-          p.write_text(p.read_text()+"""
-          android {
-              defaultConfig { versionCode Integer.parseInt(System.getenv("WALIDESIGN_VERSION_CODE")) }
-              signingConfigs {
-                  release {
-                      storeFile file(System.getenv("RUNNER_TEMP") + "/walidesign-release.jks")
+          version_code=int(os.environ["WALIDESIGN_VERSION_CODE"])
+          runner_temp=os.environ["RUNNER_TEMP"]
+          p.write_text(p.read_text()+f"""
+          android {{
+              defaultConfig {{ versionCode {version_code} }}
+              signingConfigs {{
+                  release {{
+                      storeFile file("{runner_temp}/walidesign-release.jks")
                       storePassword System.getenv("WALIDESIGN_STORE_PASSWORD")
                       keyAlias System.getenv("WALIDESIGN_KEY_ALIAS")
                       keyPassword System.getenv("WALIDESIGN_KEY_PASSWORD")
-                  }
-              }
-              buildTypes { release { signingConfig signingConfigs.release } }
-          }
+                  }}
+              }}
+              buildTypes {{ release {{ signingConfig signingConfigs.release }} }}
+          }}
           """)
           PY
       - name: Build signed release APK
