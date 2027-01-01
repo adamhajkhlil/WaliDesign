@@ -20,10 +20,6 @@ jobs:
           node-version: 22
       - run: npm install
       - run: npm run build
-      - name: Publish updater manifest
-        run: |
-          mkdir -p dist
-          printf '{"versionCode":%s,"versionName":"1.0.%s","apkUrl":"https://github.com/adamhajkhlil/WaliDesign/releases/download/latest/WaliDesign.apk"}\n' "$GITHUB_RUN_NUMBER" "$GITHUB_RUN_NUMBER" > dist/update.json
       - uses: actions/upload-artifact@v4
         with:
           name: WaliDesign-Web-Build
@@ -101,6 +97,8 @@ jobs:
       - name: Build signed release APK
         run: cd android && chmod +x gradlew && ./gradlew assembleRelease
       - run: cp android/app/build/outputs/apk/release/app-release.apk WaliDesign.apk
+      - name: Create updater manifest
+        run: printf '{"versionCode":%s,"versionName":"1.0.%s","apkUrl":"https://github.com/adamhajkhlil/WaliDesign/releases/download/latest/WaliDesign.apk"}\\n' "$GITHUB_RUN_NUMBER" "$GITHUB_RUN_NUMBER" > update.json
       - uses: actions/upload-artifact@v4
         with:
           name: WaliDesign-Android-APK
@@ -115,7 +113,7 @@ jobs:
         with:
           tag_name: latest
           name: WaliDesign latest
-          files: WaliDesign.apk
+          files: |\n            WaliDesign.apk\n            update.json
           overwrite_files: true
           make_latest: true
         env:
