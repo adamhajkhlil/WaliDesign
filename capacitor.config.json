@@ -1,0 +1,6 @@
+{
+  "appId": "com.walidesign.admin",
+  "appName": "WaliDesign Admin",
+  "webDir": "dist",
+  "server": { "androidScheme": "https" }
+}
