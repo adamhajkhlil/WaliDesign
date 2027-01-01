@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, useRef } from 'react'
 import { supabase, BUCKET, publicUrl } from './supabase'
-import { Capacitor } from '@capacitor/core'
+import { Capacitor, registerPlugin } from '@capacitor/core'
+const NativeUpdater = registerPlugin('NativeUpdater')
 import { ArrowDown, ArrowUpRight, Camera, Check, ChevronLeft, ExternalLink, Film, Globe2, ImagePlus, Instagram, Mail, Menu, MessageCircle, Pencil, Phone, Plus, Search, Settings2, Trash2, Upload, X } from 'lucide-react'
 
 const languages = {
@@ -24,6 +25,29 @@ function IntroSplash(){
  useEffect(()=>{if(!show)return;const t=setTimeout(()=>{setShow(false);sessionStorage.setItem('wd-intro','1')},1700);return()=>clearTimeout(t)},[show])
  if(!show)return null
  return <div className="intro-splash"><div className="intro-monogram">W<span>.</span></div><div className="intro-rule"/><p>WALIDESIGN · ART & CRÉATION</p></div>
+}
+
+
+function UpdateGate(){
+ const [update,setUpdate]=useState(null),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
+ useEffect(()=>{
+  if(!Capacitor.isNativePlatform())return;
+  NativeUpdater.checkForUpdate().then(result=>{if(result?.available)setUpdate(result)}).catch(error=>console.warn('WaliDesign update check:',error));
+ },[]);
+ if(!update)return null;
+ const install=async()=>{
+  setBusy(true);setMessage('Téléchargement de la mise à jour…');
+  try{
+   const result=await NativeUpdater.downloadAndInstall({url:update.apkUrl});
+   if(result?.status==='downloaded')setMessage('Téléchargement terminé. Préparation de l’installation…');
+   else setMessage('Téléchargement lancé. Vous verrez sa progression dans les notifications Android.');
+  }catch(error){setMessage(error?.message||'Impossible de télécharger la mise à jour.');setBusy(false)}
+ };
+ const retryInstall=async()=>{
+  setBusy(true);setMessage('Ouverture de l’installation Android…');
+  try{await NativeUpdater.installDownloadedUpdate();setMessage('Suivez la confirmation affichée par Android.')}catch(error){setMessage(error?.message||'Installation impossible.');setBusy(false)}
+ };
+ return <div className="update-gate"><div className="update-gate-card"><div className="update-gate-mark">W<span>.</span></div><p className="eyebrow">WALIDESIGN · MISE À JOUR</p><h2>Une nouvelle version est disponible</h2><p>Cette mise à jour est obligatoire pour continuer à utiliser WaliDesign.</p>{message&&<small>{message}</small>}<button className="primary-action" disabled={busy} onClick={install}>Télécharger la mise à jour</button><button className="secondary-action" onClick={retryInstall}>J’ai déjà téléchargé · Installer</button></div></div>
 }
 
 function App(){
@@ -65,9 +89,9 @@ function App(){
  const event=(type,pid=null,mid=null)=>supabase.from('analytics_events').insert({event_type:type,project_id:pid,media_id:mid,path:location.pathname})
  const setLanguage=k=>{setLang(k);localStorage.setItem('walidesign-language',k)}
  useEffect(()=>{setLang('fr');localStorage.setItem('walidesign-language','fr')},[])
- if(admin)return <><IntroSplash/><Admin {...{projects,media,categories,settings,contacts,load}}/></>
+ if(admin)return <><IntroSplash/><UpdateGate/><Admin {...{projects,media,categories,settings,contacts,load}}/></>
  return <main className="public-site" dir={lang==='ar'?'rtl':'ltr'}>
-  <IntroSplash/>
+  <IntroSplash/><UpdateGate/>
   <header className="topbar">
    <a className="brand" href="#home"><span className="brand-mark">W</span><span>WaliDesign</span></a>
    
