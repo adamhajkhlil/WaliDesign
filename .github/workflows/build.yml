@@ -7,7 +7,7 @@ concurrency:
   group: walidesign-pages-deploy
   cancel-in-progress: true
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 jobs:
@@ -20,6 +20,10 @@ jobs:
           node-version: 22
       - run: npm install
       - run: npm run build
+      - name: Publish updater manifest
+        run: |
+          mkdir -p dist
+          printf '{"versionCode":%s,"versionName":"1.0.%s","apkUrl":"https://github.com/adamhajkhlil/WaliDesign/releases/download/latest/WaliDesign.apk"}\n' "$GITHUB_RUN_NUMBER" "$GITHUB_RUN_NUMBER" > dist/update.json
       - uses: actions/upload-artifact@v4
         with:
           name: WaliDesign-Web-Build
@@ -44,14 +48,75 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Require the permanent release signing key
+        env:
+          WALIDESIGN_KEYSTORE_BASE64: ${{ secrets.WALIDESIGN_KEYSTORE_BASE64 }}
+          WALIDESIGN_STORE_PASSWORD: ${{ secrets.WALIDESIGN_STORE_PASSWORD }}
+          WALIDESIGN_KEY_ALIAS: ${{ secrets.WALIDESIGN_KEY_ALIAS }}
+          WALIDESIGN_KEY_PASSWORD: ${{ secrets.WALIDESIGN_KEY_PASSWORD }}
+        run: |
+          if [ -z "$WALIDESIGN_KEYSTORE_BASE64" ] || [ -z "$WALIDESIGN_STORE_PASSWORD" ] || [ -z "$WALIDESIGN_KEY_ALIAS" ] || [ -z "$WALIDESIGN_KEY_PASSWORD" ]; then
+            echo "::error::Add the four WaliDesign signing secrets in GitHub repository Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          echo "$WALIDESIGN_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/walidesign-release.jks"
       - run: npm install
       - run: npm run build
       - run: npx cap add android
       - run: npx cap sync android
-      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
-      - run: cp android/app/build/outputs/apk/debug/app-debug.apk WaliDesign.apk
+      - name: Add native updater and release signing
+        env:
+          WALIDESIGN_STORE_PASSWORD: ${{ secrets.WALIDESIGN_STORE_PASSWORD }}
+          WALIDESIGN_KEY_ALIAS: ${{ secrets.WALIDESIGN_KEY_ALIAS }}
+          WALIDESIGN_KEY_PASSWORD: ${{ secrets.WALIDESIGN_KEY_PASSWORD }}
+          WALIDESIGN_VERSION_CODE: ${{ github.run_number }}
+        run: |
+          mkdir -p android/app/src/main/java/com/walidesign/admin
+          cp native/android/app/src/main/java/com/walidesign/admin/*.java android/app/src/main/java/com/walidesign/admin/
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("android/app/src/main/AndroidManifest.xml")
+          s=p.read_text()
+          permission='    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n'
+          if "android.permission.REQUEST_INSTALL_PACKAGES" not in s:
+              pos=s.find(">", s.find("<manifest"))+1
+              s=s[:pos]+"\n"+permission+s[pos:]
+          p.write_text(s)
+          p=Path("android/app/build.gradle")
+          p.write_text(p.read_text()+"""
+          android {
+              defaultConfig { versionCode Integer.parseInt(System.getenv("WALIDESIGN_VERSION_CODE")) }
+              signingConfigs {
+                  release {
+                      storeFile file(System.getenv("RUNNER_TEMP") + "/walidesign-release.jks")
+                      storePassword System.getenv("WALIDESIGN_STORE_PASSWORD")
+                      keyAlias System.getenv("WALIDESIGN_KEY_ALIAS")
+                      keyPassword System.getenv("WALIDESIGN_KEY_PASSWORD")
+                  }
+              }
+              buildTypes { release { signingConfig signingConfigs.release } }
+          }
+          """)
+          PY
+      - name: Build signed release APK
+        run: cd android && chmod +x gradlew && ./gradlew assembleRelease
+      - run: cp android/app/build/outputs/apk/release/app-release.apk WaliDesign.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: WaliDesign
+          name: WaliDesign-Android-APK
           path: WaliDesign.apk
-          retention-days: 30
+          retention-days: 90
+      - name: Move stable updater release tag
+        run: |
+          git tag -f latest "$GITHUB_SHA"
+          git push origin refs/tags/latest --force
+      - name: Publish APK for in-app updates
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: WaliDesign latest
+          files: WaliDesign.apk
+          overwrite_files: true
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
