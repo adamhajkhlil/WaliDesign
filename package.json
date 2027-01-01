@@ -1,0 +1,27 @@
+{
+  "name": "walidesign",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview",
+    "android:init": "cap add android",
+    "android:sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.4.3",
+    "@capacitor/core": "7.4.3",
+    "@supabase/supabase-js": "2.121.0",
+    "lucide-react": "0.468.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.4.3",
+    "@vitejs/plugin-react": "5.1.2",
+    "vite": "7.3.1",
+    "typescript": "5.9.3"
+  }
+}
