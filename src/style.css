@@ -97,3 +97,31 @@ html,body,#root{background:#050505;color:#eee7d7}
 .lightbox::after{position:fixed;right:24px;bottom:22px;font-size:34px;opacity:.6}
 .upload-zone .upload-picker-label{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 20px;border-radius:12px}
 @media(max-width:680px){.project-overlay{padding:2vw}.project-detail{width:96vw;max-height:96vh;padding:20px 15px;border-radius:18px}.detail-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.detail-gallery button{aspect-ratio:1}.project-detail .close-button{top:0}.see-all-media{font-size:10px}}
+
+.portfolio-card{opacity:1}
+.portfolio-card.reveal{transition:opacity .55s ease,transform .55s ease}
+.portfolio-open-trigger{display:block;width:100%;padding:0;border:0;background:transparent;text-align:inherit;cursor:zoom-in}
+.portfolio-image,.portfolio-thumbnails>button,.detail-gallery button{border:1px solid #b18a3a!important;box-shadow:0 0 0 1px #b18a3a22;overflow:hidden}
+.portfolio-image img,.portfolio-thumbnails img,.portfolio-thumbnails video{width:100%;height:100%;object-fit:contain}
+.portfolio-thumbnails{grid-template-columns:repeat(4,minmax(0,1fr))}
+.portfolio-thumbnails>button{padding:0;aspect-ratio:1.1;background:#0a0907;cursor:zoom-in}
+.portfolio-meta .detail-tags button,.project-detail .detail-tags button{border:1px solid #80632d;background:#b18a3a12;color:#e2c17e;border-radius:999px;padding:5px 9px;font-size:10px;cursor:pointer}
+.portfolio-meta .detail-tags button:hover,.project-detail .detail-tags button:hover{background:#b18a3a30}
+.portfolio-image,.portfolio-thumbnails>button{border-radius:10px!important}
+.project-overlay{z-index:60}
+.project-detail{position:relative}
+.gallery-close,.gallery-viewer-close{position:absolute;top:15px;right:15px;z-index:30;width:46px;height:46px;display:grid;place-items:center;border:1px solid #c9a45b;border-radius:50%;background:radial-gradient(circle at 30% 25%,#3b2b12,#100d08 72%);color:#f0d59a;box-shadow:0 5px 22px #000a,inset 0 0 0 2px #c9a45b20;cursor:pointer;transition:transform .25s,background .25s}
+.gallery-close:hover,.gallery-viewer-close:hover{transform:rotate(90deg) scale(1.06);background:#b18a3a;color:#080705}
+.detail-gallery button{position:relative;cursor:zoom-in}
+.gallery-viewer{position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:70px 18px 24px;background:#030302f5;border:1px solid #c9a45b;border-radius:22px;backdrop-filter:blur(20px)}
+.gallery-viewer-content{display:flex;flex:1;min-width:0;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+.gallery-viewer-content img,.gallery-viewer-content video{max-width:100%;max-height:calc(94vh - 140px);object-fit:contain;border:1px solid #b18a3a;border-radius:8px;box-shadow:0 12px 50px #000}
+.gallery-viewer-content span{color:#e2c17e;font-size:11px;text-align:center}
+.gallery-viewer-close{top:12px;right:12px}
+.gallery-arrow{flex:0 0 48px;width:48px;height:48px;display:grid;place-items:center;border:1px solid #9a773d;border-radius:50%;background:#211b10;color:#e7c780;cursor:pointer}
+.gallery-arrow-right svg{transform:rotate(180deg)}
+.gallery-arrow:hover{background:#c9a45b;color:#080705}
+.save-project-final{margin-top:22px;width:100%;justify-content:center;padding:16px 18px;font-size:13px}
+.admin-project-thumb{overflow:hidden;display:grid;place-items:center;background:#0a0907;border:1px solid #b18a3a}
+.admin-project-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+@media(max-width:680px){.gallery-viewer{padding:65px 7px 15px;gap:5px}.gallery-arrow{flex-basis:36px;width:36px;height:36px}.gallery-viewer-content img,.gallery-viewer-content video{max-width:100%;max-height:calc(92vh - 140px)}.gallery-close,.gallery-viewer-close{width:42px;height:42px}.save-project-final{position:sticky;bottom:85px;z-index:12}}
