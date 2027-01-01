@@ -16,7 +16,7 @@ const blankProject={title:'',description:'',category_id:'',project_date:'',tags:
 const blankContact={platform:'Phone',label:'',url:'',enabled:true}
 const normalizeContactUrl=(platform,value)=>(value||'').trim()
 const contactHref=c=>{const p=(c.platform||'').toLowerCase(),raw=(c.url||'').trim();if(p==='phone')return raw.startsWith('tel:')?raw:'tel:'+raw.replace(/[^0-9+]/g,'');if(p==='gmail')return raw.startsWith('https://mail.google.com/mail/')?raw:'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(raw.replace(/^mailto:/i,''));if(p==='whatsapp')return /^https?:/i.test(raw)?raw:'https://wa.me/'+raw.replace(/[^0-9]/g,'');if(!/^https?:/i.test(raw)){const host=p.includes('instagram')?'https://instagram.com/':p.includes('tiktok')?'https://tiktok.com/@':'https://facebook.com/';return host+raw.replace(/^@/,'')}return raw}
-const contactIcon=p=>{const s=(p||'').toLowerCase();if(s.includes('whatsapp'))return <MessageCircle size={22}/>;if(s==='phone'||s.includes('téléphone'))return <Phone size={22}/>;if(s.includes('gmail'))return <Mail size={22}/>;if(s.includes('instagram'))return <Instagram size={22}/>;if(s.includes('facebook'))return <b className="brand-letter">f</b>;if(s.includes('tiktok'))return <b className="brand-letter">♪</b>;return <ArrowUpRight size={22}/>}
+const contactIcon=p=>{const s=(p||'').toLowerCase();if(s.includes('whatsapp'))return <MessageCircle size={22}/>;if(s==='phone'||s.includes('téléphone'))return <Phone size={22}/>;if(s.includes('gmail'))return <Mail size={22}/>;if(s.includes('instagram'))return <Instagram size={22}/>;if(s.includes('facebook'))return <b className="brand-letter">f</b>;if(s.includes('tiktok'))return <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path fill="currentColor" d="M19.6 7.2a6.4 6.4 0 0 1-4-1.4v8.1a5.7 5.7 0 1 1-5.7-5.7c.4 0 .8 0 1.2.1v3a2.8 2.8 0 1 0 1.7 2.6V2.5h2.9a6.4 6.4 0 0 0 3.9 3.8z"/></svg>;return <ArrowUpRight size={22}/>}
 
 function IntroSplash(){
  const [show,setShow]=useState(!sessionStorage.getItem('wd-intro'))
@@ -63,7 +63,7 @@ function App(){
  const projectMedia=id=>media.filter(m=>m.project_id===id)
  const event=(type,pid=null,mid=null)=>supabase.from('analytics_events').insert({event_type:type,project_id:pid,media_id:mid,path:location.pathname})
  const setLanguage=k=>{setLang(k);localStorage.setItem('walidesign-language',k)}
- useEffect(()=>{setLang(localStorage.getItem('walidesign-language')||'fr')},[])
+ useEffect(()=>{setLang('fr');localStorage.setItem('walidesign-language','fr')},[])
  if(admin)return <><IntroSplash/><Admin {...{projects,media,categories,settings,contacts,load}}/></>
  return <main className="public-site" dir={lang==='ar'?'rtl':'ltr'}>
   <IntroSplash/>
