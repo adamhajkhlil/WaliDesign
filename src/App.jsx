@@ -101,7 +101,7 @@ function App(){
  return <main className="public-site" dir={lang==='ar'?'rtl':'ltr'}>
   <IntroSplash/><UpdateGate/>
   <header className="topbar">
-   <a className="brand" href="#home"><img className="brand-logo-image" src={webLogo} alt="WaliDesign"/><span>WaliDesign</span></a>
+   <a className="brand brand-composition" href="#home"><span className="brand-wordmark">WaliDesign</span><img className="brand-logo-image" src={webLogo} alt="WaliDesign"/><span className="brand-tagline">Le cœur d’un artiste</span></a>
    
    
   </header>
