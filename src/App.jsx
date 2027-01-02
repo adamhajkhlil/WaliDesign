@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState, useRef } from 'react'
 import { supabase, BUCKET, publicUrl } from './supabase'
+import webLogo from './assets/walidesign-web-logo.png'
+import introLogo from './assets/walidesign-intro.png'
 import { Capacitor, registerPlugin } from '@capacitor/core'
 import { ArrowDown, ArrowUpRight, Camera, Check, ChevronLeft, ExternalLink, Film, Globe2, ImagePlus, Instagram, Mail, Menu, MessageCircle, Pencil, Phone, Plus, Search, Settings2, Trash2, Upload, X } from 'lucide-react'
 const NativeUpdater = registerPlugin('NativeUpdater')
@@ -22,9 +24,9 @@ const contactTag=p=>{const s=(p||'').toLowerCase();if(s.includes('facebook (pers
 
 function IntroSplash(){
  const [show,setShow]=useState(!sessionStorage.getItem('wd-intro'))
- useEffect(()=>{if(!show)return;const t=setTimeout(()=>{setShow(false);sessionStorage.setItem('wd-intro','1')},1700);return()=>clearTimeout(t)},[show])
+ useEffect(()=>{if(!show)return;const t=setTimeout(()=>{setShow(false);sessionStorage.setItem('wd-intro','1')},3000);return()=>clearTimeout(t)},[show])
  if(!show)return null
- return <div className="intro-splash"><div className="intro-monogram">W<span>.</span></div><div className="intro-rule"/><p>WALIDESIGN · ART & CRÉATION</p></div>
+ return <div className="intro-splash"><img className="intro-logo-image" src={introLogo} alt="WaliDesign"/><div className="intro-rule"/><p>WALIDESIGN · ART & CRÉATION</p></div>
 }
 
 
@@ -99,7 +101,7 @@ function App(){
  return <main className="public-site" dir={lang==='ar'?'rtl':'ltr'}>
   <IntroSplash/><UpdateGate/>
   <header className="topbar">
-   <a className="brand" href="#home"><span className="brand-mark">W</span><span>WaliDesign</span></a>
+   <a className="brand" href="#home"><img className="brand-logo-image" src={webLogo} alt="WaliDesign"/><span>WaliDesign</span></a>
    
    
   </header>
