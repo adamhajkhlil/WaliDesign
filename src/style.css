@@ -181,3 +181,8 @@ html,body,#root{background:#050505;color:#eee7d7}
 .brand-composition .brand-logo-image{grid-column:2;grid-row:1;width:clamp(48px,6vw,66px);height:clamp(48px,6vw,66px);justify-self:center}
 .brand-tagline{justify-self:start;color:#c9a45b;font:italic clamp(12px,1.8vw,18px)/1.2 Georgia,serif;white-space:nowrap}
 @media(max-width:480px){.brand-composition{gap:9px!important}.brand-wordmark{font-size:15px}.brand-tagline{font-size:11px}.brand-composition .brand-logo-image{width:46px;height:46px}}
+
+
+/* Project dates and restored floating gallery presentation */
+.project-date{display:block!important;margin:5px 0 10px!important;color:#c9a45b!important;font-size:11px!important;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.project-detail-heading{padding:4px 4px 12px}.project-detail-heading h2{margin:8px 0;color:#f0d59a;font-family:Georgia,serif}.project-detail-heading>p:not(.eyebrow):not(.project-date){color:#d0c4aa;line-height:1.65}.detail-gallery button{display:flex;flex-direction:column;align-items:stretch;justify-content:center;min-height:130px;padding:0;background:#080705}.detail-gallery button img,.detail-gallery button video{width:100%;height:100%;max-height:340px;object-fit:contain}.gallery-media-caption{display:block;padding:7px;color:#d9c18e;font-size:11px;text-align:center}
