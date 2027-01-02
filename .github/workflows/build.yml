@@ -23,6 +23,8 @@ jobs:
           mkdir -p src/assets
           curl --fail --location --retry 3 "https://i.ibb.co/hTdfMbL/Gemini-Generated-Image-2a0cb7e3616d7850.png" -o src/assets/walidesign-web-logo.png
           curl --fail --location --retry 3 "https://i.ibb.co/sdQqKcyL/Gemini-Generated-Image-77a54823ee47d052.png" -o src/assets/walidesign-intro.png
+      - name: Preserve biography line breaks on the website
+        run: echo ".hero-bio{white-space:pre-line}" >> src/style.css
       - run: npm install
       - run: npm run build
       - uses: actions/upload-artifact@v4
@@ -68,6 +70,8 @@ jobs:
           curl --fail --location --retry 3 "https://i.ibb.co/sdQqKcyL/Gemini-Generated-Image-77a54823ee47d052.png" -o src/assets/walidesign-intro.png
           mkdir -p native/android/app/src/main/res/drawable-nodpi
           curl --fail --location --retry 3 "https://i.ibb.co/zWzx0CMn/Gemini-Generated-Image-a3647be435f03312.jpg" -o native/android/app/src/main/res/drawable-nodpi/walidesign_icon.jpg
+      - name: Preserve biography line breaks on the website
+        run: echo ".hero-bio{white-space:pre-line}" >> src/style.css
       - run: npm install
       - run: npm run build
       - run: npx cap add android
