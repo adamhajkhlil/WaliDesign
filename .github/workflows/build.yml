@@ -18,6 +18,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Download supplied website and intro logos
+        run: |
+          mkdir -p src/assets
+          curl --fail --location --retry 3 "https://i.ibb.co/s9pzVCTz/Gemini-Generated-Image-1003fef30c1cbeea.png" -o src/assets/walidesign-web-logo.png
+          curl --fail --location --retry 3 "https://i.ibb.co/sdQqKcyL/Gemini-Generated-Image-77a54823ee47d052.png" -o src/assets/walidesign-intro.png
       - run: npm install
       - run: npm run build
       - uses: actions/upload-artifact@v4
@@ -56,6 +61,13 @@ jobs:
             exit 1
           fi
           echo "$WALIDESIGN_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/walidesign-release.jks"
+      - name: Download supplied app and intro logos
+        run: |
+          mkdir -p src/assets
+          curl --fail --location --retry 3 "https://i.ibb.co/s9pzVCTz/Gemini-Generated-Image-1003fef30c1cbeea.png" -o src/assets/walidesign-web-logo.png
+          curl --fail --location --retry 3 "https://i.ibb.co/sdQqKcyL/Gemini-Generated-Image-77a54823ee47d052.png" -o src/assets/walidesign-intro.png
+          mkdir -p native/android/app/src/main/res/drawable-nodpi
+          curl --fail --location --retry 3 "https://i.ibb.co/zWzx0CMn/Gemini-Generated-Image-a3647be435f03312.jpg" -o native/android/app/src/main/res/drawable-nodpi/walidesign_icon.jpg
       - run: npm install
       - run: npm run build
       - run: npx cap add android
@@ -70,8 +82,8 @@ jobs:
         run: |
           mkdir -p android/app/src/main/java/com/walidesign/admin
           cp native/android/app/src/main/java/com/walidesign/admin/*.java android/app/src/main/java/com/walidesign/admin/
-          mkdir -p android/app/src/main/res/drawable
-          cp native/android/app/src/main/res/drawable/walidesign_logo.xml android/app/src/main/res/drawable/
+          mkdir -p android/app/src/main/res/drawable-nodpi
+          cp native/android/app/src/main/res/drawable-nodpi/walidesign_icon.jpg android/app/src/main/res/drawable-nodpi/
           python3 - <<'PY'
           from pathlib import Path
           import os
@@ -83,7 +95,7 @@ jobs:
               s=s[:pos]+"\n"+permission+s[pos:]
           p.write_text(s)
           p=Path("android/app/src/main/AndroidManifest.xml")
-          s=p.read_text().replace('android:icon="@mipmap/ic_launcher"', 'android:icon="@drawable/walidesign_logo"')
+          s=p.read_text().replace('android:icon="@mipmap/ic_launcher"', 'android:icon="@drawable/walidesign_icon"')
           p.write_text(s)
           p=Path("android/app/build.gradle")
           version_code=int(os.environ["WALIDESIGN_VERSION_CODE"])
