@@ -164,3 +164,12 @@ html,body,#root{background:#050505;color:#eee7d7}
 .project-admin-card{display:grid!important;grid-template-columns:88px minmax(0,1fr) 44px!important;align-items:center!important;width:100%!important;gap:14px!important}.project-admin-info{min-width:0;flex:1}.project-admin-actions{margin-left:auto!important;justify-self:end!important;align-self:center!important}
 .image-tag-result{display:flex;flex-direction:column;gap:10px}.tag-image-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,42vw),1fr));gap:10px}.tag-image-results button{padding:0;aspect-ratio:1/1.12;overflow:hidden;border:1px solid #c9a45b!important;border-radius:10px;background:#090806;cursor:zoom-in}.tag-image-results img,.tag-image-results video{width:100%;height:100%;object-fit:contain}.tag-result-project-title{justify-self:start;padding:0;border:0;background:none;color:#e6c77e;font:22px Georgia,serif;text-align:left;cursor:pointer}
 @media(max-width:680px){.project-admin-card{grid-template-columns:72px minmax(0,1fr) 38px!important;gap:9px!important}.admin-project-thumb{width:72px;min-width:72px}}
+
+/* Official WaliDesign artwork supplied by the artist */
+.brand-logo-image{width:54px;height:54px;object-fit:contain;display:block;border-radius:5px}
+.intro-splash{gap:22px;animation:splash-out .65s ease 2.35s forwards}
+.intro-logo-image{width:min(68vw,360px);height:min(68vw,360px);object-fit:contain;filter:drop-shadow(0 0 22px #d4a72c55);animation:wd-cinematic-reveal 2.35s cubic-bezier(.16,.84,.25,1) both}
+.intro-splash .intro-rule{width:0;max-width:220px;animation:wd-intro-rule 1.05s .8s ease both}
+.intro-splash p{animation:wd-intro-copy 1s 1.15s ease both}
+@keyframes wd-cinematic-reveal{0%{opacity:0;transform:scale(.58) rotate(-8deg);filter:blur(18px) drop-shadow(0 0 0 transparent)}38%{opacity:1;filter:blur(0) drop-shadow(0 0 18px #d4a72c66)}70%{transform:scale(1.045) rotate(1deg)}100%{opacity:1;transform:scale(1) rotate(0);filter:blur(0) drop-shadow(0 0 28px #d4a72c88)}}
+@media(prefers-reduced-motion:reduce){.intro-logo-image,.intro-splash .intro-rule,.intro-splash p{animation:none}.intro-splash{animation:none}}
