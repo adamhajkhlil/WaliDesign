@@ -70,6 +70,8 @@ jobs:
         run: |
           mkdir -p android/app/src/main/java/com/walidesign/admin
           cp native/android/app/src/main/java/com/walidesign/admin/*.java android/app/src/main/java/com/walidesign/admin/
+          mkdir -p android/app/src/main/res/drawable
+          cp native/android/app/src/main/res/drawable/walidesign_logo.xml android/app/src/main/res/drawable/
           python3 - <<'PY'
           from pathlib import Path
           import os
@@ -79,6 +81,9 @@ jobs:
           if "android.permission.REQUEST_INSTALL_PACKAGES" not in s:
               pos=s.find(">", s.find("<manifest"))+1
               s=s[:pos]+"\n"+permission+s[pos:]
+          p.write_text(s)
+          p=Path("android/app/src/main/AndroidManifest.xml")
+          s=p.read_text().replace('android:icon="@mipmap/ic_launcher"', 'android:icon="@drawable/walidesign_logo"')
           p.write_text(s)
           p=Path("android/app/build.gradle")
           version_code=int(os.environ["WALIDESIGN_VERSION_CODE"])
