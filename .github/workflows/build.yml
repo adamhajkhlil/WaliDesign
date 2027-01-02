@@ -21,7 +21,7 @@ jobs:
       - name: Download supplied website and intro logos
         run: |
           mkdir -p src/assets
-          curl --fail --location --retry 3 "https://i.ibb.co/s9pzVCTz/Gemini-Generated-Image-1003fef30c1cbeea.png" -o src/assets/walidesign-web-logo.png
+          curl --fail --location --retry 3 "https://i.ibb.co/hTdfMbL/Gemini-Generated-Image-2a0cb7e3616d7850.png" -o src/assets/walidesign-web-logo.png
           curl --fail --location --retry 3 "https://i.ibb.co/sdQqKcyL/Gemini-Generated-Image-77a54823ee47d052.png" -o src/assets/walidesign-intro.png
       - run: npm install
       - run: npm run build
