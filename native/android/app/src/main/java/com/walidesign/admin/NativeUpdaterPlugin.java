@@ -1,10 +1,8 @@
 package com.walidesign.admin;
 
 import android.app.DownloadManager;
-import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
-import android.content.IntentFilter;
 import android.content.pm.PackageInfo;
 import android.net.Uri;
 import android.os.Build;
@@ -30,22 +28,6 @@ public class NativeUpdaterPlugin extends Plugin {
     private static final String MANIFEST_URL = "https://github.com/adamhajkhlil/WaliDesign/releases/download/latest/update.json";
     private static final String PREFS = "walidesign_updater";
     private static final String DOWNLOAD_ID = "download_id";
-    private BroadcastReceiver receiver;
-
-    @Override
-    public void load() {
-        super.load();
-        receiver = new BroadcastReceiver() {
-            @Override public void onReceive(Context context, Intent intent) {
-                long id = intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1);
-                long saved = getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).getLong(DOWNLOAD_ID, -2);
-                if (id == saved) openInstallerOrPermission();
-            }
-        };
-        IntentFilter filter = new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
-        if (Build.VERSION.SDK_INT >= 33) getContext().registerReceiver(receiver, filter, Context.RECEIVER_EXPORTED);
-        else getContext().registerReceiver(receiver, filter);
-    }
 
     @PluginMethod
     public void checkForUpdate(PluginCall call) {
