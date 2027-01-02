@@ -86,7 +86,7 @@ public class NativeUpdaterPlugin extends Plugin {
             request.setTitle("Mise à jour WaliDesign");
             request.setDescription("Téléchargement de la nouvelle version…");
             request.setMimeType("application/vnd.android.package-archive");
-            request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+            request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_HIDDEN);
             request.setAllowedOverMetered(true);
             request.setAllowedOverRoaming(true);
             request.setDestinationInExternalFilesDir(getContext(), Environment.DIRECTORY_DOWNLOADS, "WaliDesign-update.apk");
@@ -95,6 +95,34 @@ public class NativeUpdaterPlugin extends Plugin {
             JSObject result = new JSObject(); result.put("status", "queued"); result.put("downloadId", id);
             call.resolve(result);
         } catch (Exception error) { call.reject("Téléchargement impossible : " + error.getMessage()); }
+    }
+
+    @PluginMethod
+    public void getDownloadStatus(PluginCall call) {
+        try {
+            long id = getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).getLong(DOWNLOAD_ID, -1);
+            JSObject result = new JSObject();
+            if (id < 0) { result.put("state", "none"); result.put("progress", 0); call.resolve(result); return; }
+            DownloadManager manager = (DownloadManager)getContext().getSystemService(Context.DOWNLOAD_SERVICE);
+            try (android.database.Cursor cursor = manager.query(new DownloadManager.Query().setFilterById(id))) {
+                if (cursor == null || !cursor.moveToFirst()) { result.put("state", "none"); result.put("progress", 0); call.resolve(result); return; }
+                int status = cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS));
+                long downloaded = cursor.getLong(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR));
+                long total = cursor.getLong(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES));
+                int progress = total > 0 ? (int)Math.min(100, downloaded * 100L / total) : 0;
+                String state = status == DownloadManager.STATUS_SUCCESSFUL ? "successful" : status == DownloadManager.STATUS_FAILED ? "failed" : status == DownloadManager.STATUS_PAUSED ? "paused" : "running";
+                result.put("state", state); result.put("progress", progress); result.put("downloaded", downloaded); result.put("total", total); call.resolve(result);
+            }
+        } catch (Exception error) { call.reject("Suivi du téléchargement impossible : " + error.getMessage()); }
+    }
+
+    @PluginMethod
+    public void cancelDownload(PluginCall call) {
+        try {
+            long id = getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).getLong(DOWNLOAD_ID, -1);
+            if (id >= 0) { DownloadManager manager = (DownloadManager)getContext().getSystemService(Context.DOWNLOAD_SERVICE); manager.remove(id); getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(DOWNLOAD_ID).apply(); }
+            JSObject result = new JSObject(); result.put("status", "cancelled"); call.resolve(result);
+        } catch (Exception error) { call.reject("Annulation impossible : " + error.getMessage()); }
     }
 
     @PluginMethod
