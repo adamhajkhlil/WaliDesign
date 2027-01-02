@@ -133,3 +133,29 @@ html,body,#root{background:#050505;color:#eee7d7}
 .gallery-viewer-content{min-height:0;height:100%;overflow:hidden}
 .gallery-viewer-content img,.gallery-viewer-content video{width:auto;height:auto;max-width:min(100%,calc(100vw - 150px));max-height:calc(86vh - 150px);object-fit:contain}
 @media(max-width:680px){.project-detail{max-height:90vh!important}.gallery-viewer{padding:62px 6px 12px}.gallery-viewer-content img,.gallery-viewer-content video{max-width:calc(100vw - 105px);max-height:calc(82vh - 110px)} }
+
+
+/* Gallery viewer: always reveal the selected media from the top of the project panel. */
+.gallery-viewer{position:absolute!important;inset:0!important;width:100%;height:100%;min-height:100%;border-radius:inherit;overflow:hidden!important}
+.gallery-viewer-content{width:100%;max-width:none;justify-content:center}
+.gallery-viewer-content img,.gallery-viewer-content video{display:block;width:100%!important;max-width:100%!important;height:auto!important;max-height:calc(90vh - 145px)!important;object-fit:contain!important;border-radius:0!important}
+@media(max-width:680px){
+ .gallery-viewer{padding:62px 5px 12px!important;gap:5px!important}
+ .gallery-viewer-content img,.gallery-viewer-content video{width:100%!important;max-width:100%!important;max-height:calc(88vh - 125px)!important}
+}
+
+/* Public category chips: wrap naturally like tags, never become a sideways scroller. */
+.filter-row{display:flex;flex-wrap:wrap!important;overflow:visible!important;gap:9px!important;align-items:center}
+.filter-row button{flex:0 0 auto!important;white-space:nowrap;border:1px solid #80632d!important;background:#b18a3a12!important;color:#e2c17e!important;border-radius:999px!important;padding:7px 13px!important;font-size:10px!important;letter-spacing:.02em}
+.filter-row button.active,.filter-row button:hover{background:#c9a45b!important;color:#080705!important;border-color:#d7b66f!important}
+
+/* Admin project rows: two compact round controls stacked at the right. */
+.project-admin-actions{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;flex:0 0 44px}
+.project-admin-actions button{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;border:1px solid #9a773d;background:#211b10;color:#e7c780;cursor:pointer;transition:background .2s,transform .2s}
+.project-admin-actions button:hover{background:#c9a45b;color:#080705;transform:scale(1.06)}
+.project-admin-actions .project-admin-delete{border-color:#75402d;color:#e9a18b;background:#21100c}
+.admin-project-thumb img,.media-admin-preview img,.media-admin-preview video,.cover-preview{width:100%;height:100%;object-fit:contain!important;object-position:center!important;background:#080705}
+.media-admin-preview{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.media-admin-preview img,.media-admin-preview video{max-width:100%;max-height:100%;display:block}
+.cover-preview{max-width:100%;max-height:260px;object-fit:contain!important}
+@media(max-width:720px){.project-admin-actions{flex-basis:38px}.project-admin-actions button{width:34px;height:34px}.project-admin-card{gap:10px}}
