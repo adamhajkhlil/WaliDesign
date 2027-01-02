@@ -46,7 +46,7 @@ function UpdateGate(){
  },[busy]);
  if(!update)return null;
  const download=async()=>{setBusy(true);setProgress(0);setMessage('Préparation du téléchargement…');try{await NativeUpdater.downloadAndInstall({url:update.apkUrl});setMessage('Téléchargement en cours…')}catch(error){setBusy(false);setMessage(error?.message||'Impossible de télécharger la mise à jour.')}}
- const cancel=async()=>{try{await NativeUpdater.cancelDownload()}catch(error){console.warn('WaliDesign download cancellation:',error)}setBusy(false);setInstalling(false);setUpdate(null);setMessage('')}
+ const cancel=async()=>{try{if(busy)await NativeUpdater.cancelDownload()}catch(error){console.warn('WaliDesign download cancellation:',error)}try{await NativeUpdater.exitApp()}catch(error){console.warn('WaliDesign app exit:',error)}}
  return <div className="update-gate"><div className="update-gate-card"><div className="update-gate-mark">W</div><p className="eyebrow">WALIDESIGN · MISE À JOUR</p><h2>Une nouvelle version est disponible</h2><p>Installez la mise à jour pour profiter de la dernière version.</p>{message&&<small>{message}</small>}{busy&&<div className="inapp-download-progress"><div className="inapp-download-progress-track"><span style={{width:progress+'%'}}/></div><div className="inapp-download-progress-label"><span>{installing?'Installation':'Téléchargement'}</span><b>{progress}%</b></div></div>}<button className="primary-action" disabled={busy||installing} onClick={download}>{busy?'Téléchargement…':'Mettre à jour'}</button><button className="secondary-action" onClick={cancel}>Annuler</button></div></div>
 }
 
