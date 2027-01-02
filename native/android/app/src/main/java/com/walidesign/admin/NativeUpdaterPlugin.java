@@ -68,7 +68,8 @@ public class NativeUpdaterPlugin extends Plugin {
             request.setTitle("Mise à jour WaliDesign");
             request.setDescription("Téléchargement de la nouvelle version…");
             request.setMimeType("application/vnd.android.package-archive");
-            request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_HIDDEN);
+            // Keep the download visible: some Android DownloadManager implementations reject VISIBILITY_HIDDEN (2).
+            request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
             request.setAllowedOverMetered(true);
             request.setAllowedOverRoaming(true);
             request.setDestinationInExternalFilesDir(getContext(), Environment.DIRECTORY_DOWNLOADS, "WaliDesign-update.apk");
@@ -105,6 +106,18 @@ public class NativeUpdaterPlugin extends Plugin {
             if (id >= 0) { DownloadManager manager = (DownloadManager)getContext().getSystemService(Context.DOWNLOAD_SERVICE); manager.remove(id); getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(DOWNLOAD_ID).apply(); }
             JSObject result = new JSObject(); result.put("status", "cancelled"); call.resolve(result);
         } catch (Exception error) { call.reject("Annulation impossible : " + error.getMessage()); }
+    }
+
+    @PluginMethod
+    public void exitApp(PluginCall call) {
+        try {
+            if (getActivity() != null) {
+                getActivity().runOnUiThread(() -> getActivity().finishAffinity());
+            }
+            call.resolve();
+        } catch (Exception error) {
+            call.reject("Fermeture de l’application impossible : " + error.getMessage());
+        }
     }
 
     @PluginMethod
