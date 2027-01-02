@@ -125,3 +125,11 @@ html,body,#root{background:#050505;color:#eee7d7}
 .admin-project-thumb{overflow:hidden;display:grid;place-items:center;background:#0a0907;border:1px solid #b18a3a}
 .admin-project-thumb img{width:100%;height:100%;object-fit:contain;display:block}
 @media(max-width:680px){.gallery-viewer{padding:65px 7px 15px;gap:5px}.gallery-arrow{flex-basis:36px;width:36px;height:36px}.gallery-viewer-content img,.gallery-viewer-content video{max-width:100%;max-height:calc(92vh - 140px)}.gallery-close,.gallery-viewer-close{width:42px;height:42px}.save-project-final{position:sticky;bottom:85px;z-index:12}}
+
+
+/* Gallery sizing: a slightly shorter project bubble and viewport-fitted individual media. */
+.project-detail{max-height:90vh!important}
+.gallery-viewer{overflow:hidden}
+.gallery-viewer-content{min-height:0;height:100%;overflow:hidden}
+.gallery-viewer-content img,.gallery-viewer-content video{width:auto;height:auto;max-width:min(100%,calc(100vw - 150px));max-height:calc(86vh - 150px);object-fit:contain}
+@media(max-width:680px){.project-detail{max-height:90vh!important}.gallery-viewer{padding:62px 6px 12px}.gallery-viewer-content img,.gallery-viewer-content video{max-width:calc(100vw - 105px);max-height:calc(82vh - 110px)} }
